@@ -2,7 +2,9 @@ package com.akshar.planticketbooking.models;
 
 import jakarta.persistence.*;
 
-@Table(name = "bookings")
+@Table(name = "bookings", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"flightId", "seatId"})
+})
 @Entity
 public class Booking {
 
@@ -11,8 +13,9 @@ public class Booking {
     private Long id;
 
     private Long userId;
+
     private Long flightId;
-    @Column(name = "seatId", nullable = false, unique = true)
+
     private Long seatId;
 
     @ManyToOne
